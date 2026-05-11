@@ -1,0 +1,57 @@
+import { useMemo, useState } from "react";
+import { Search } from "lucide-react";
+import { glossaryTerms } from "../data/glossary";
+
+export function Glossary() {
+  const [query, setQuery] = useState("");
+
+  const filteredTerms = useMemo(() => {
+    const normalizedQuery = query.trim().toLowerCase();
+    if (!normalizedQuery) {
+      return glossaryTerms;
+    }
+
+    return glossaryTerms.filter((term) => {
+      const searchable = [term.term, term.definition, ...term.tags].join(" ").toLowerCase();
+      return searchable.includes(normalizedQuery);
+    });
+  }, [query]);
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <p className="text-sm font-semibold uppercase tracking-[0.16em] text-teal-700">Glossary</p>
+        <h1 className="mt-2 text-3xl font-semibold tracking-tight text-slate-950">Chemistry Language</h1>
+        <p className="mt-3 max-w-3xl text-slate-600">
+          Search foundational vocabulary from Unit 0 and the beginning of the General Chemistry roadmap.
+        </p>
+      </div>
+
+      <label className="relative block">
+        <Search className="pointer-events-none absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" aria-hidden="true" />
+        <input
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder="Search terms, definitions, or tags"
+          className="min-h-12 w-full rounded-xl border border-slate-300 bg-white px-11 py-3 text-sm outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
+        />
+      </label>
+
+      <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        {filteredTerms.map((term) => (
+          <article key={term.id} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+            <h2 className="text-lg font-semibold capitalize text-slate-950">{term.term}</h2>
+            <p className="mt-3 text-sm leading-6 text-slate-600">{term.definition}</p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {term.tags.map((tag) => (
+                <span key={tag} className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  );
+}
