@@ -12,9 +12,9 @@ export function ProgressBar({ value, label }: ProgressBarProps) {
         <span>{label ?? "Progress"}</span>
         <span>{safeValue}%</span>
       </div>
-      <div className="h-2 overflow-hidden rounded-full bg-slate-200">
+      <div className="h-2.5 overflow-hidden rounded-full bg-slate-200">
         <div
-          className="h-full rounded-full bg-teal-700 transition-all"
+          className="h-full rounded-full bg-teal-700 transition-all duration-500"
           style={{ width: `${safeValue}%` }}
         />
       </div>

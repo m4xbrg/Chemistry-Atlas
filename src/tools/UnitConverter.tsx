@@ -30,6 +30,9 @@ export function UnitConverter() {
   const [conversionId, setConversionId] = useState(conversions[0].id);
 
   const conversion = conversions.find((item) => item.id === conversionId) ?? conversions[0];
+  const reverseConversion = conversions.find(
+    (item) => item.from === conversion.to && item.to === conversion.from,
+  );
 
   const converted = useMemo(() => {
     const numericValue = Number.parseFloat(value);
@@ -40,10 +43,19 @@ export function UnitConverter() {
     return conversion.convert(numericValue);
   }, [conversion, value]);
 
+  const swapConversion = () => {
+    if (reverseConversion) {
+      setConversionId(reverseConversion.id);
+      if (converted !== null) {
+        setValue(String(Number(converted.toFixed(6))));
+      }
+    }
+  };
+
   return (
     <ToolCard
       title="Unit Converter"
-      description="Convert common Unit 0 quantities with the same relationships used in dimensional analysis."
+      description="Convert common chemistry quantities with the same relationships used in dimensional analysis."
     >
       <div className="grid gap-3 sm:grid-cols-[1fr_220px]">
         <label className="block">
@@ -51,8 +63,8 @@ export function UnitConverter() {
           <input
             value={value}
             onChange={(event) => setValue(event.target.value)}
-            type="number"
-            step="any"
+            type="text"
+            inputMode="decimal"
             className="mt-1 min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-100"
             placeholder="Enter value"
           />
@@ -73,7 +85,7 @@ export function UnitConverter() {
         </label>
       </div>
 
-      <div className="mt-5 rounded-lg bg-slate-50 p-4">
+      <div className="mt-5 rounded-lg border border-slate-200 bg-slate-50 p-4">
         <div className="flex items-center gap-2 text-sm font-semibold text-slate-800">
           <ArrowRightLeft className="h-4 w-4 text-teal-700" aria-hidden="true" />
           Result
@@ -84,6 +96,25 @@ export function UnitConverter() {
         <p className="mt-2 text-sm text-slate-500">
           {conversion.from} to {conversion.to}
         </p>
+      </div>
+
+      <div className="mt-4 flex flex-wrap gap-2">
+        <button
+          type="button"
+          onClick={swapConversion}
+          disabled={!reverseConversion}
+          className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50"
+        >
+          <ArrowRightLeft className="h-4 w-4" aria-hidden="true" />
+          Swap
+        </button>
+        <button
+          type="button"
+          onClick={() => setValue("")}
+          className="inline-flex min-h-10 items-center rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+        >
+          Clear
+        </button>
       </div>
     </ToolCard>
   );

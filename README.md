@@ -2,14 +2,14 @@
 
 Chemistry Atlas is an interactive, self-paced General Chemistry learning platform built with React, TypeScript, Vite, and Tailwind CSS.
 
-Version 0.1 establishes the frontend-only foundation:
+Version 0.2 extends the frontend-only foundation:
 
 - responsive app layout with sidebar navigation
 - dashboard
 - full Unit 0 through Unit 20 course roadmap
-- Unit 0 lesson viewer
+- complete Unit 0 and Unit 1 lesson viewers
 - practice center
-- density calculator and unit converter
+- density calculator, unit converter, and atom builder
 - formula sheet
 - searchable glossary
 - local browser progress tracking

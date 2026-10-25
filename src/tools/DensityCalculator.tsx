@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Calculator } from "lucide-react";
+import { Calculator, RotateCcw } from "lucide-react";
 import { ToolCard } from "../components/ToolCard";
 
 export function DensityCalculator() {
@@ -10,12 +10,18 @@ export function DensityCalculator() {
     const massValue = Number.parseFloat(mass);
     const volumeValue = Number.parseFloat(volume);
 
-    if (!Number.isFinite(massValue) || !Number.isFinite(volumeValue) || volumeValue === 0) {
+    if (!Number.isFinite(massValue) || !Number.isFinite(volumeValue) || massValue < 0 || volumeValue <= 0) {
       return null;
     }
 
     return massValue / volumeValue;
   }, [mass, volume]);
+  const hasInvalidVolume = volume.trim() !== "" && Number.parseFloat(volume) <= 0;
+
+  const reset = () => {
+    setMass("");
+    setVolume("");
+  };
 
   return (
     <ToolCard
@@ -29,9 +35,8 @@ export function DensityCalculator() {
             <input
               value={mass}
               onChange={(event) => setMass(event.target.value)}
-              type="number"
-              min="0"
-              step="any"
+              type="text"
+              inputMode="decimal"
               className="min-h-11 w-full rounded-l-lg border-0 bg-transparent px-3 py-2 text-sm outline-none"
               placeholder="24.5"
             />
@@ -44,9 +49,8 @@ export function DensityCalculator() {
             <input
               value={volume}
               onChange={(event) => setVolume(event.target.value)}
-              type="number"
-              min="0"
-              step="any"
+              type="text"
+              inputMode="decimal"
               className="min-h-11 w-full rounded-l-lg border-0 bg-transparent px-3 py-2 text-sm outline-none"
               placeholder="7.10"
             />
@@ -55,7 +59,13 @@ export function DensityCalculator() {
         </label>
       </div>
 
-      <div className="mt-5 rounded-lg bg-slate-50 p-4">
+      {hasInvalidVolume && (
+        <p className="mt-3 rounded-lg border border-amber-100 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+          Volume must be greater than zero to calculate density.
+        </p>
+      )}
+
+      <div className="mt-5 rounded-lg border border-slate-200 bg-slate-50 p-4">
         <div className="flex items-center gap-2 text-sm font-semibold text-slate-800">
           <Calculator className="h-4 w-4 text-teal-700" aria-hidden="true" />
           Result
@@ -63,7 +73,17 @@ export function DensityCalculator() {
         <p className="mt-2 text-2xl font-semibold text-slate-950">
           {density === null ? "Enter values" : `${density.toFixed(3)} g/mL`}
         </p>
+        <p className="mt-2 text-sm text-slate-500">d = mass / volume</p>
       </div>
+
+      <button
+        type="button"
+        onClick={reset}
+        className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+      >
+        <RotateCcw className="h-4 w-4" aria-hidden="true" />
+        Reset
+      </button>
     </ToolCard>
   );
 }

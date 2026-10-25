@@ -8,7 +8,7 @@ const defaultProgress: ProgressState = {
   attemptedProblems: [],
   correctProblems: [],
   currentUnitId: "unit-0",
-  currentLessonId: "lesson-0-2",
+  currentLessonId: "lesson-0-1",
 };
 
 function loadProgress(): ProgressState {

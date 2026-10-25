@@ -6,6 +6,8 @@ export type UnitStatus = "available" | "coming-soon" | "completed";
 
 export type CourseDifficulty = "introductory" | "intermediate" | "advanced";
 
+export type LessonStatus = "available" | "coming-soon";
+
 export interface PracticeProblem {
   id: string;
   unitId: string;
@@ -39,6 +41,8 @@ export interface Lesson {
   unitId: string;
   title: string;
   lessonNumber: string;
+  status: LessonStatus;
+  estimatedMinutes: number;
   objectives: string[];
   sections: LessonSection[];
   keyTerms: KeyTerm[];
@@ -49,8 +53,10 @@ export interface Lesson {
 }
 
 export interface LessonSection {
+  id: string;
   heading: string;
-  body: string;
+  body: string[];
+  bullets?: string[];
 }
 
 export interface KeyTerm {

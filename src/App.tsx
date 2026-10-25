@@ -60,7 +60,11 @@ export default function App() {
         />
       )}
       {activeView === "practice" && (
-        <PracticeCenter progress={progress} onRecordAttempt={recordProblemAttempt} />
+        <PracticeCenter
+          units={courseUnits}
+          progress={progress}
+          onRecordAttempt={recordProblemAttempt}
+        />
       )}
       {activeView === "tools" && <InteractiveTools />}
       {activeView === "formulas" && <FormulaSheet />}
